@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Usuários Gamers</title>
+</head>
+<body>
+
+<h1>Usuários Gamers</h1>
+
+<a href="/novo">Adicionar Gamer</a>
+<br><br>
+
+<table border="1" cellpadding="8">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Nickname</th>
+        <th>Email</th>
+        <th>Jogo Favorito</th>
+        <th>Nível</th>
+        <th>Ações</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="usuario : ${usuarios}">
+        <td th:text="${usuario.id}"></td>
+        <td th:text="${usuario.nickname}"></td>
+        <td th:text="${usuario.email}"></td>
+        <td th:text="${usuario.jogoFavorito}"></td>
+        <td th:text="${usuario.nivel}"></td>
+
+        <td>
+            <a th:href="@{/editar/{id}(id=${usuario.id})}">Editar</a> |
+            <a th:href="@{/excluir/{id}(id=${usuario.id})}">Excluir</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

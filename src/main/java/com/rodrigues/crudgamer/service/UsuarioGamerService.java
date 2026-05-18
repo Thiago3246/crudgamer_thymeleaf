@@ -8,33 +8,20 @@ import java.util.List;
 
 @Service
 @RequiredArgsConstructor
-
 public class UsuarioGamerService {
 
     private final UsuarioGamerRepository repository;
-
-    public UsuarioGamer salvar(UsuarioGamer usuario) {
-        return repository.save(usuario);
-    }
 
     public List<UsuarioGamer> listar() {
         return repository.findAll();
     }
 
     public UsuarioGamer buscarPorId(Long id) {
-        return repository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Usuário não encontrado"));
+        return repository.findById(id).orElse(null);
     }
 
-    public UsuarioGamer atualizar(Long id, UsuarioGamer usuario) {
-        UsuarioGamer usuariogamer = buscarPorId(id);
-
-        usuariogamer.setNickname(usuario.getNickname());
-        usuariogamer.setEmail(usuario.getEmail());
-        usuariogamer.setJogoFavorito(usuario.getJogoFavorito());
-        usuariogamer.setNivel(usuario.getNivel());
-
-        return repository.save(usuariogamer);
+    public void salvar(UsuarioGamer usuario) {
+        repository.save(usuario);
     }
 
     public void excluir(Long id) {

@@ -3,41 +3,43 @@ package com.rodrigues.crudgamer.controller;
 import com.rodrigues.crudgamer.model.UsuarioGamer;
 import com.rodrigues.crudgamer.service.UsuarioGamerService;
 import lombok.RequiredArgsConstructor;
-import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
-import java.util.List;
 
-@RestController
-@RequestMapping("/usuarios")
+@Controller
 @RequiredArgsConstructor
-
 public class UsuarioGamerController {
 
     private final UsuarioGamerService service;
 
-    @PostMapping
-    public UsuarioGamer salvar(@RequestBody UsuarioGamer usuario) {
-        return service.salvar(usuario);
+    @GetMapping("/")
+    public String listar(Model model) {
+        model.addAttribute("usuarios", service.listar());
+        return "lista"; // lista.html
     }
 
-    @GetMapping
-    public List<UsuarioGamer> listar() {
-        return service.listar();
+    @GetMapping("/novo")
+    public String novo(Model model) {
+        model.addAttribute("usuario", new UsuarioGamer());
+        return "form"; // form.html
     }
 
-    @GetMapping("/{id}")
-    public UsuarioGamer buscarPorId(@PathVariable Long id) {
-        return service.buscarPorId(id);
+    @PostMapping("/salvar")
+    public String salvar(UsuarioGamer usuario) {
+        service.salvar(usuario);
+        return "redirect:/";
     }
 
-    @PutMapping("/{id}")
-    public UsuarioGamer atualizar(@PathVariable Long id, @RequestBody UsuarioGamer usuario) {
-        return service.atualizar(id, usuario);
+    @GetMapping("/editar/{id}")
+    public String editar(@PathVariable Long id, Model model) {
+        model.addAttribute("usuario", service.buscarPorId(id));
+        return "form";
     }
 
-    @DeleteMapping("/{id}")
-    @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void excluir(@PathVariable Long id) {
+    @GetMapping("/excluir/{id}")
+    public String excluir(@PathVariable Long id) {
         service.excluir(id);
+        return "redirect:/";
     }
 }
